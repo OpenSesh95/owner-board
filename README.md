@@ -2,6 +2,8 @@
 
 🎯 **TL;DR** — A two-way terminal board for everything owed to you: one Bash script renders a priority-scored list (age + miss-history + deadline), and you act on items by stable alias — approve, no, done, defer, comment. Acts land in an append-only outbox as rulings of record; your own sync job applies them. No daemon, no database, no dependencies beyond Bash and coreutils.
 
+> Extracted from a running personal agent-infrastructure system; scrubbed, fresh history where noted. Published Dec 2026.
+
 **🧭 What it does · read + write**
 - **Read** — every open item, scored `age_days + surfaced×3 (+25 overdue, +12 due ≤7d)`, sorted highest first, with KPI header (open by category, oldest, due ≤7d, pending-sync, cleared %) and sync liveness: `OK / LATE / DEAD`.
 - **Write** — address an item by its **stable alias** (derived from the id alone, never row position), full id, or row number; then `a` approve · `n` no · `x` done · `d` defer · `c` comment. The item strikes instantly (optimistic overlay) into a PENDING tail.
