@@ -1,0 +1,9 @@
+# live board data — never commit real items, acts, or sync state
+board-items.tsv
+owner-outbox.jsonl
+board-cleared.log
+board-sync.txt
+.owner-board/
+*.log
+.DS_Store
+!examples/board-items.tsv
